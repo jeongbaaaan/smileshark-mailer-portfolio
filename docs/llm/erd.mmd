@@ -1,0 +1,82 @@
+erDiagram
+    Customer ||--o{ Contact : "has many"
+    Customer ||--o{ SendHistory : "for"
+    Contact ||--o{ SendHistory : "to"
+    Template ||--o{ SendHistory : "uses"
+    Template }o--o{ Attachment : "default attachments"
+    Template }o--|| CcPreset : "default cc"
+    SendHistory }o--o{ Attachment : "actual attachments"
+
+    Customer {
+        integer id PK
+        text company_name
+        text domain
+        text aws_account_id
+        text notes
+        datetime created_at
+        datetime updated_at
+    }
+
+    Contact {
+        integer id PK
+        integer customer_id FK
+        text name
+        text email
+        text role
+        text phone
+        boolean is_primary
+        datetime created_at
+        datetime updated_at
+    }
+
+    Template {
+        integer id PK
+        text name
+        text subject_template
+        text body_html_template
+        json variables_schema
+        integer default_cc_preset_id FK
+        datetime created_at
+        datetime updated_at
+    }
+
+    Attachment {
+        integer id PK
+        text display_name
+        text file_path
+        integer size_bytes
+        text mime_type
+        datetime created_at
+    }
+
+    CcPreset {
+        integer id PK
+        text name
+        json emails
+        datetime created_at
+    }
+
+    SendHistory {
+        integer id PK
+        integer customer_id FK
+        integer contact_id FK
+        integer template_id FK
+        text subject_rendered
+        text gmail_message_id
+        text gmail_thread_id
+        json cc_emails
+        json attachment_ids
+        text status
+        text error_message
+        datetime sent_at
+    }
+
+    TemplateAttachment {
+        integer template_id FK
+        integer attachment_id FK
+    }
+
+    SendHistoryAttachment {
+        integer send_history_id FK
+        integer attachment_id FK
+    }

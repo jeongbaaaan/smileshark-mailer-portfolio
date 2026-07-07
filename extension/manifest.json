@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "SmileShark Mailer",
+  "version": "0.1.0",
+  "description": "고객 DB·템플릿을 Gmail 작성창에 채워주는 도구 (핸드오프). ADR-0011/0012.",
+  "host_permissions": [
+    "http://localhost:3000/*",
+    "http://127.0.0.1:3000/*"
+  ],
+  "background": {
+    "service_worker": "dist/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["dist/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
